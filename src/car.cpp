@@ -39,3 +39,20 @@ Vector3 getSideway(float yaw) {
     return  {cosf(yaw), 0, -sinf(yaw)};
 }
 
+void drawCarDebug(Vector3 car_position, float yaw) {
+    Vector3 forward = getForward(yaw);
+    Vector3 forward_end = {
+        car_position.x + forward.x * 8.0f,
+        1.5f,
+        car_position.z + forward.z * 8.0f
+    };
+    DrawLine3D({car_position.x, 1.5f, car_position.z}, forward_end, DARKBLUE);
+
+    Vector3 sideway = getSideway(yaw);
+    Vector3 sideway_end = {
+        car_position.x + sideway.x * 3.0f,
+        1.5f,
+        car_position.z + sideway.z * 3.0f
+    };
+    DrawLine3D({car_position.x, 1.5f, car_position.z}, sideway_end, ORANGE);
+}

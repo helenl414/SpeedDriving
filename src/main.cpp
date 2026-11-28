@@ -25,6 +25,7 @@ int main() {
     float best_time = INFINITY;
     bool started = false;
     bool new_record = false;
+    bool show_debug = false;
 
     Vector3 car_position = {0.0f, 1.0f, -25.0f};
     Vector3 car_size = {1.0f, 1.0f, 2.0f};
@@ -72,6 +73,10 @@ int main() {
             time += GetFrameTime();
         }
 
+        if (IsKeyPressed(KEY_D)) {
+            show_debug = !show_debug;
+        }
+
         updateCameraController(camera, car_position, yaw);
 
         updateCarPosition(car_position, yaw, speed, turn_speed, GetFrameTime());
@@ -96,6 +101,16 @@ int main() {
                     }
                 }
                 DrawGrid(50, 1.0f);
+
+                if (show_debug) {
+                    drawCarDebug(car_position, yaw);
+                    drawHitArea(car_size, car_position, yaw);
+                    for (int i = 0; i < gems_position.size(); i++) {
+                        if (!gems_collected[i]) {
+                            drawDebugCheckpoints(gems_position[i]);
+                        }
+                    }
+                }
             EndMode3D();
 
             if (started) {
