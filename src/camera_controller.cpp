@@ -22,5 +22,5 @@ void updateCameraController(Camera3D& camera, Vector3 carPosition, float yaw) {
         carPosition.x - forward.x * backward_distance,
         carPosition.y + upward_distance,
         carPosition.z - forward.z * backward_distance);
-    camera.target = Vector3(carPosition.x, carPosition.y + 0.5, carPosition.z - 0.5);
+    camera.target = Vector3(carPosition.x, carPosition.y + 0.5, carPosition.z);
 }
